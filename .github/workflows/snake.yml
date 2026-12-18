@@ -18,8 +18,57 @@ jobs:
         with:
           github_user_name: roothere
           outputs: |
-            dist/github-contribution-grid-snake.svg?palette=github-light&color_snake=059669
-            dist/github-contribution-grid-snake-dark.svg?palette=github-dark&color_snake=10B981
+            dist/github-contribution-grid-snake.svg?palette=github-light&color_snake=#7c3aed&color_dots=#ebedf0,#9be9a8,#40c463,#30a14e,#216e39
+            dist/github-contribution-grid-snake-dark.svg?palette=github-dark&color_snake=#c084fc&color_dots=#161b22,#0e4429,#006d32,#26a641,#39d353
+
+      - name: Style snake gradient, glow & sleek bar
+        shell: python
+        run: |
+          from pathlib import Path
+          import re
+
+          styles = {
+              "dist/github-contribution-grid-snake-dark.svg": {
+                  "blur": "2.4",
+                  "css": (
+                      ":root{--cb:#ffffff0d}"
+                      ".s{filter:url(#snk-glow)}"
+                      ".s.s0{fill:#e879f9;stroke:#fdf4ff;stroke-width:0.8px}"
+                      ".s.s1{fill:#c084fc}"
+                      ".s.s2{fill:#818cf8}"
+                      ".s.s3{fill:#38bdf8}"
+                  ),
+              },
+              "dist/github-contribution-grid-snake.svg": {
+                  "blur": "1.5",
+                  "css": (
+                      ".s{filter:url(#snk-glow)}"
+                      ".s.s0{fill:#9333ea;stroke:#faf5ff;stroke-width:0.75px}"
+                      ".s.s1{fill:#7c3aed}"
+                      ".s.s2{fill:#6366f1}"
+                      ".s.s3{fill:#0ea5e9}"
+                  ),
+              },
+          }
+
+          for path_str, cfg in styles.items():
+              p = Path(path_str)
+              svg = p.read_text(encoding="utf-8")
+              defs = (
+                  '<defs><filter id="snk-glow" x="-120%" y="-120%" width="340%" height="340%">'
+                  f'<feGaussianBlur stdDeviation="{cfg["blur"]}" result="b"/>'
+                  '<feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>'
+                  '</filter></defs>'
+              )
+              assert "</desc>" in svg and "</style>" in svg, f"Unexpected SVG structure in {path_str}"
+              svg = svg.replace("</desc>", "</desc>" + defs, 1)
+              svg = svg.replace("</style>", cfg["css"] + "</style>", 1)
+              svg = re.sub(
+                  r'(<rect class="u u\d+") height="12"([^>]*) y="144"/>',
+                  r'\1 height="6" rx="3" ry="3"\2 y="147"/>',
+                  svg,
+              )
+              p.write_text(svg, encoding="utf-8")
 
       - name: Push snake SVGs to output branch
         uses: crazy-max/ghaction-github-pages@v4
