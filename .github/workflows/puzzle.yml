@@ -1,0 +1,50 @@
+name: Interactive Grid Puzzle
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: frisk-grid-puzzle
+  cancel-in-progress: false
+
+jobs:
+  play-move:
+    runs-on: ubuntu-latest
+    if: startsWith(github.event.issue.title, 'puzzle:')
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Apply puzzle move
+        id: puzzle
+        env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+        run: python3 scripts/puzzle.py
+
+      - name: Commit updated board
+        if: steps.puzzle.outputs.handled == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state/puzzle.json README.md
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(puzzle): update board"
+            git push
+          fi
+
+      - name: Reply and close move issue
+        if: steps.puzzle.outputs.handled == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          COMMENT_BODY: ${{ steps.puzzle.outputs.comment }}
+        run: |
+          gh issue comment "$ISSUE_NUMBER" --body "$COMMENT_BODY"
+          gh issue close "$ISSUE_NUMBER" --reason completed

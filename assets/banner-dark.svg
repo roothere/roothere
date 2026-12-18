@@ -1,0 +1,73 @@
+<svg width="840" height="176" viewBox="0 0 840 176" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="roothere — Rust security tools, Unity games &amp; AI agent infra">
+  <defs>
+    <linearGradient id="bg-dark" x1="0" y1="0" x2="840" y2="176" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B0F17"/>
+      <stop offset="55%" stop-color="#0D1117"/>
+      <stop offset="100%" stop-color="#09151A"/>
+    </linearGradient>
+    <linearGradient id="accent-line" x1="0" y1="0" x2="840" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#34D399" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#F43F5E" stop-opacity="0.5"/>
+    </linearGradient>
+    <pattern id="dots-dark" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#30363D" fill-opacity="0.55"/>
+    </pattern>
+    <radialGradient id="glow-emerald" cx="18%" cy="42%" r="48%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-rose" cx="86%" cy="32%" r="36%">
+      <stop offset="0%" stop-color="#F43F5E" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#F43F5E" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="839" height="175" rx="14" fill="url(#bg-dark)" stroke="#21262D"/>
+  <rect x="1" y="1" width="838" height="174" rx="13.5" fill="url(#dots-dark)"/>
+  <rect x="1" y="1" width="838" height="174" rx="13.5" fill="url(#glow-emerald)"/>
+  <rect x="1" y="1" width="838" height="174" rx="13.5" fill="url(#glow-rose)"/>
+  <rect x="28" y="1" width="784" height="1.5" fill="url(#accent-line)"/>
+
+  <!-- Top terminal chrome -->
+  <circle cx="34" cy="28" r="4.5" fill="#10B981">
+    <animate attributeName="opacity" values="1;0.35;1" dur="2.6s" repeatCount="indefinite"/>
+  </circle>
+  <text x="48" y="32" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" letter-spacing="0.08em">ROOTHERE // HAROOTY</text>
+
+  <rect x="688" y="18" width="122" height="22" rx="11" fill="#10B981" fill-opacity="0.12" stroke="#10B981" stroke-opacity="0.35"/>
+  <text x="749" y="33" text-anchor="middle" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="0.06em">ONLINE · BUILDING</text>
+
+  <!-- Main identity -->
+  <text x="32" y="96" fill="#F0F6FC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="42" font-weight="700" letter-spacing="-0.02em">roothere</text>
+  <rect x="242" y="64" width="14" height="34" rx="2" fill="#10B981">
+    <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.49;0.5;1" dur="1.15s" repeatCount="indefinite"/>
+  </rect>
+
+  <text x="32" y="128" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="400">
+    Building fast Rust security tools, Unity games &amp; autonomous AI-agent infrastructure.
+  </text>
+
+  <!-- Subtle bottom metadata chips -->
+  <text x="32" y="156" fill="#6E7681" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">
+    RUST  ·  C# / UNITY  ·  GO  ·  TYPESCRIPT  ·  PYTHON  ·  SUPPLY-CHAIN SECURITY
+  </text>
+
+  <!-- Minimal radar grid motif on right -->
+  <g opacity="0.72" transform="translate(724, 70)">
+    <rect x="0" y="0" width="16" height="16" rx="3" fill="#161B22" stroke="#30363D"/>
+    <rect x="22" y="0" width="16" height="16" rx="3" fill="#F43F5E" fill-opacity="0.22" stroke="#F43F5E"/>
+    <rect x="44" y="0" width="16" height="16" rx="3" fill="#161B22" stroke="#30363D"/>
+    <rect x="66" y="0" width="16" height="16" rx="3" fill="#10B981" fill-opacity="0.2" stroke="#10B981"/>
+
+    <rect x="0" y="22" width="16" height="16" rx="3" fill="#10B981" fill-opacity="0.2" stroke="#10B981"/>
+    <rect x="22" y="22" width="16" height="16" rx="3" fill="#161B22" stroke="#30363D"/>
+    <rect x="44" y="22" width="16" height="16" rx="3" fill="#F43F5E" fill-opacity="0.22" stroke="#F43F5E"/>
+    <rect x="66" y="22" width="16" height="16" rx="3" fill="#161B22" stroke="#30363D"/>
+
+    <rect x="0" y="44" width="16" height="16" rx="3" fill="#161B22" stroke="#30363D"/>
+    <rect x="22" y="44" width="16" height="16" rx="3" fill="#10B981" fill-opacity="0.2" stroke="#10B981"/>
+    <rect x="44" y="44" width="16" height="16" rx="3" fill="#161B22" stroke="#30363D"/>
+    <rect x="66" y="44" width="16" height="16" rx="3" fill="#10B981" fill-opacity="0.2" stroke="#10B981"/>
+  </g>
+</svg>
